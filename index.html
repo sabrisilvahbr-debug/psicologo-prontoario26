@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PsyCare AI - Prontuário Eletrônico Inteligente</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      font-family: 'Inter', sans-serif;
+    }
+    .transition-bg {
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .fade-in {
+      animation: fadeIn 0.7s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body class="text-gray-100">
+
+  <div class="min-h-screen flex justify-center items-center p-6">
+    <div class="w-full max-w-3xl bg-white text-gray-800 shadow-lg rounded-lg p-8 transition-bg fade-in">
+      <h1 class="text-3xl font-bold text-center mb-6">PsyCare AI</h1>
+      <p class="text-sm text-gray-600 text-center mb-8">
+        Prontuário Eletrônico Inteligente para Psicologia Clínica
+      </p>
+      <label for="sessionInput" class="block text-lg font-semibold mb-2">Descreva a sessão:</label>
+      <textarea id="sessionInput" class="w-full border border-gray-300 rounded-lg p-4 h-40 focus:ring-2 focus:ring-indigo-500 focus:outline-none resize-none" placeholder="Ex.: Maria, 30 anos, paciente triste após término..." autofocus></textarea>
+      <button id="generateButton" class="mt-4 w-full bg-indigo-600 text-white font-semibold py-3 rounded-lg hover:bg-indigo-500 transition-all focus:ring-4 focus:ring-indigo-300 focus:outline-none">
+        Gerar Prontuário
+      </button>
+      <div id="resultContainer" class="mt-8 hidden">
+        <h2 class="text-xl font-bold mb-4">Prontuário Gerado:</h2>
+        <div id="reportOutput" class="whitespace-pre-wrap bg-gray-100 rounded-lg p-6 border border-gray-200"></div>
+        <button id="downloadPdfButton" class="mt-4 w-full bg-green-600 text-white font-semibold py-3 rounded-lg hover:bg-green-500 transition-all focus:ring-4 focus:ring-green-300 focus:outline-none">
+          Baixar PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('generateButton').addEventListener('click', async () => {
+      const sessionInput = document.getElementById('sessionInput').value.trim();
+      if (!sessionInput) {
+        alert('Por favor, descreva a sessão.');
+        return;
+      }
+
+      const resultContainer = document.getElementById('resultContainer');
+      const reportOutput = document.getElementById('reportOutput');
+
+      const currentDate = new Date();
+      const formattedDate = currentDate.toLocaleDateString('pt-BR');
+      const formattedTime = currentDate.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+      const mockAIResponse = {
+        nome: "Maria",
+        idade: "30 anos",
+        genero: "Não informado",
+        descricaoSessao: "Paciente relatou tristeza significativa após término de relacionamento. Chorou bastante e mencionou falta de motivação.",
+        avaliacaomental: {
+          humor: "Triste",
+          afeto: "Restrito",
+          comportamento: "Lento",
+          cognicao: "Preservada"
+        },
+        conduta: "Terapia de apoio emocional realizada.",
+        evolucao: "Paciente apresentou leve melhora no humor durante a sessão.",
+        plano: "Reavaliar em 7 dias com monitoramento do impacto emocional.",
+        observacoes: "Nenhuma."
+      };
+
+      const prontuario = `
+DADOS DO PACIENTE:
+- Nome: ${mockAIResponse.nome}
+- Idade: ${mockAIResponse.idade}
+- Gênero: ${mockAIResponse.genero}
+
+DADOS DA SESSÃO:
+- Data: ${formattedDate}
+- Hora: ${formattedTime}
+- Tipo de atendimento: Psicoterapia individual
+
+QUEIXA PRINCIPAL: Não informado.
+
+DESCRIÇÃO DA SESSÃO:
+${mockAIResponse.descricaoSessao}
+
+AVALIAÇÃO DO ESTADO MENTAL:
+- Humor: ${mockAIResponse.avaliacaomental.humor}
+- Afeto: ${mockAIResponse.avaliacaomental.afeto}
+- Comportamento: ${mockAIResponse.avaliacaomental.comportamento}
+- Cognição: ${mockAIResponse.avaliacaomental.cognicao}
+
+CONDUTA / INTERVENÇÕES:
+${mockAIResponse.conduta}
+
+EVOLUÇÃO:
+${mockAIResponse.evolucao}
+
+PLANO TERAPÊUTICO:
+${mockAIResponse.plano}
+
+OBSERVAÇÕES:
+${mockAIResponse.observacoes}
+`;
+
+      reportOutput.textContent = prontuario;
+      resultContainer.classList.remove('hidden');
+    });
+
+    document.getElementById('downloadPdfButton').addEventListener('click', () => {
+      const reportContent = document.getElementById('reportOutput').textContent;
+      const blob = new Blob([reportContent], { type: 'application/pdf' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `prontuario_${new Date().toISOString().split('T')[0]}.pdf`;
+      link.click();
+    });
+  </script>
+
+</body>
+</html>
+```
